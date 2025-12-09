@@ -1,0 +1,159 @@
+---
+title: Changelog
+description: Version history and updates for Liliana Saplontai Documentation platform.
+---
+
+## Recent Updates
+
+Liliana Saplontai Documentation evolves rapidly to enhance your documentation experience. You receive new features, performance improvements, and bug fixes in each release. Review the latest changes below and upgrade to access them.
+
+<Callout kind="info">
+  Bookmark this page to stay informed about updates that improve MDX rendering, component support, and deployment workflows.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added `<Tabs>` and `<CodeGroup>` components for multi-platform examples
+- Introduced `<Columns>` layout for responsive feature grids
+- Enhanced Mermaid diagram rendering with better error handling
+
+## Improvements
+
+- Optimized build times by `>30%` for large documentation sites
+- Improved accessibility with ARIA labels on all interactive components
+
+## Bug Fixes
+
+- Fixed parsing errors with nested code blocks using 4 backticks
+- Resolved heading hierarchy issues preventing H1 usage in content
+- Corrected special character escaping for `{` and `<` in prose
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Launched `<Steps>` component for sequential tutorials
+- Added `<ParamField>` and `<ResponseField>` for API documentation
+
+## Improvements
+
+- Upgraded Lucide icon library to latest version with 200+ new icons
+- Streamlined frontmatter parsing to eliminate blank line errors
+
+## Bug Fixes
+
+- Patched JSX attribute validation for double quotes only
+- Fixed self-closing component issues in container elements
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core MDX documentation engine with 15+ components
+- YAML frontmatter support with strict validation
+- Integrated `<Callout>`, `<Card>`, and `<Update>` components
+
+## Breaking Changes
+
+- Removed legacy H1 support; use frontmatter for page titles
+- Enforced PascalCase for all component names
+
+## Initial Setup
+
+- Basic rendering for Mermaid code blocks (no JSX wrapper)
+
+</Update>
+
+## Upgrading Your Site
+
+Follow these steps to upgrade to the latest version. You benefit from all new components and fixes immediately.
+
+<Steps>
+  <Step title="Backup Your Site" icon="archive">
+    Save your current `docs/` directory to avoid data loss.
+  </Step>
+  <Step title="Update Package" icon="package">
+    <CodeGroup tabs="npm,yarn,pnpm">
+      ```bash
+      npm install @liliana/docs@latest
+      ```
+      ```bash
+      yarn add @liliana/docs@latest
+      ```
+      ```bash
+      pnpm add @liliana/docs@latest
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Rebuild and Deploy" icon="rocket">
+    Run your build command and redeploy.
+
+    ```bash
+    npm run build
+    npm run deploy
+    ```
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Test changes locally with `npm run dev` before deploying to production.
+</Callout>
+
+## Feature Highlights Across Versions
+
+<Columns cols={3}>
+  <Card title="MDX Components" icon="code" href="/docs/components">
+    Explore 15+ components like `<Tabs>` and `<Steps>` for rich docs.
+  </Card>
+  <Card title="Parsing Rules" icon="check-circle" href="/docs/rules">
+    Follow strict syntax for zero parsing errors.
+  </Card>
+  <Card title="Customization" icon="settings" href="/docs/customize">
+    Tailor themes and layouts to your brand.
+  </Card>
+</Columns>
+
+## Platform-Specific Upgrade Paths
+
+<Tabs>
+  <Tab title="Next.js" icon="nextjs">
+    Update your `next.config.js`:
+
+    ```javascript
+    module.exports = {
+      experimental: {
+        mdxRs: true,
+      },
+    };
+    ```
+
+    Restart dev server after changes.
+  </Tab>
+  <Tab title="Vite" icon="vite">
+    Install Vite plugin:
+
+    ```bash
+    npm install @mdx-js/vite --save-dev
+    ```
+
+    Add to `vite.config.js`.
+  </Tab>
+</Tabs>
+
+<Expandable title="Older Versions (v0.x)" default-open="false">
+  For sites on v0.9.x, migrate manually:
+
+  | Old Component | New Component |
+  |---------------|---------------|
+  | `Alert`       | `<Callout kind="alert">` |
+  | `Note`        | `<Callout kind="info">`  |
+  | `Diagram`     | ````mermaid code block```` |
+
+  Review full migration guide in your project root.
+</Expandable>

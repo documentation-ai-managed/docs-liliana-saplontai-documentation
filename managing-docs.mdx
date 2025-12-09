@@ -1,0 +1,131 @@
+---
+title: Managing Your Documentation
+description: Step-by-step instructions on creating, editing, and organizing documentation within your space.
+---
+
+## Overview
+
+You manage all your project documentation in Liliana Saplontai's documentation space. This guide covers creating and editing pages, organizing content with folders, and basic version control. Follow these steps to keep your docs structured and up-to-date.
+
+<Callout kind="tip">
+  Start with a clear folder structure to make navigation easier for your team.
+</Callout>
+
+## Creating New Pages
+
+Use the dashboard to create pages quickly. Pages support MDX for rich content like components and code blocks.
+
+<Steps>
+  <Step title="Navigate to Dashboard" icon="layout">
+    Click the `Dashboard` button in the sidebar.
+  </Step>
+  <Step title="Select New Page" icon="plus">
+    Choose `New Page` from the menu.
+  </Step>
+  <Step title="Enter Details" icon="edit-3">
+    Provide a title like `Getting Started` and select a folder.
+  </Step>
+  <Step title="Publish" icon="upload">
+    Preview and click `Publish` to make it live.
+  </Step>
+</Steps>
+
+## Editing Existing Pages
+
+Edit pages directly in the web editor or via your local files if connected to a repository.
+
+<Tabs>
+  <Tab title="Web Editor" icon="edit">
+    Open the page from the sidebar, make changes in the visual editor, and save. Use the preview pane to check rendering.
+
+    <Image
+      src="https://via.placeholder.com/800x400/3B82F6/white?text=Web+Editor"
+      alt="Liliana Saplontai web editor interface"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="Local Files" icon="file">
+    Pull changes locally, edit the `.mdx` file, and push updates.
+
+    ```bash
+    git pull origin main
+    # Edit managing-docs.mdx
+    git add .
+    git commit -m "Update editing guide"
+    git push origin main
+    ```
+  </Tab>
+</Tabs>
+
+## Organizing Content with Folders
+
+Folders help you structure docs hierarchically. Create nested folders for guides, APIs, and references.
+
+| Folder Name     | Purpose                          | Example Pages                  |
+|-----------------|----------------------------------|--------------------------------|
+| `guides/`       | User tutorials and how-tos       | `quickstart.mdx`, `advanced.mdx` |
+| `api/`          | API references                   | `endpoints.mdx`, `auth.mdx`    |
+| `changelog/`    | Release notes                    | `v1.0.0.mdx`                   |
+
+<Columns cols={2}>
+  <Card title="Best Practices" icon="folder" href="#">
+    Limit nesting to 3 levels. Use descriptive names like `user-guides/`.
+  </Card>
+  <Card title="Rename Folders" icon="edit-2" href="#">
+    Right-click a folder in the sidebar and select `Rename`.
+  </Card>
+</Columns>
+
+## Version Control Basics
+
+Connect your space to GitHub or GitLab for version history. Track changes, collaborate, and revert if needed.
+
+<CodeGroup tabs="Initialize,Commit,Branch">
+  ```bash
+  git init
+  git remote add origin https://github.com/yourusername/liliana-docs.git
+  ```
+  ```bash
+  git add docs/
+  git commit -m "Add initial documentation structure"
+  git push -u origin main
+  ```
+  ```bash
+  git checkout -b feature/new-guide
+  # Make changes
+  git push origin feature/new-guide
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Git Tips" default-open="false">
+  Use branches for features: `git checkout -b bugfix/login`. Merge via pull requests in your repo.
+
+  Resolve conflicts by editing files and committing:
+
+  ```bash
+  git status
+  git add resolved-file.mdx
+  git commit -m "Resolve merge conflicts"
+  ```
+</Expandable>
+
+## Next Steps
+
+Explore these resources to enhance your workflow:
+
+<Columns cols={3}>
+  <Card title="API Reference" icon="code" href="/docs/api/">
+    Detailed endpoint documentation.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/docs/changelog/">
+    Track all updates.
+  </Card>
+  <Card title="Templates" icon="file-text" href="/docs/templates/">
+    Reusable page starters.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Your documentation space syncs automatically with Git pushes.
+</Callout>

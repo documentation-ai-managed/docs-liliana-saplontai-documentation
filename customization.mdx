@@ -1,0 +1,141 @@
+---
+title: Customizing Your Documentation Space
+description: Learn how to personalize your documentation space with themes, colors, and settings to match your brand.
+---
+
+## Overview
+
+Personalize your Liliana Saplontai Documentation space to reflect your brand. Apply custom colors like `#3B82F6`, select themes, adjust layouts, and manage user permissions. These settings ensure your documentation aligns with your identity and access needs.
+
+<Columns cols={3}>
+  <Card title="Brand Colors" icon="palette" href="#brand-colors">
+    Set primary and accent colors.
+  </Card>
+  <Card title="Themes" icon="moon" href="#themes">
+    Choose light, dark, or custom themes.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#permissions">
+    Control user access levels.
+  </Card>
+</Columns>
+
+## Apply Brand Colors
+
+Match your brand by updating colors in the configuration file. Use `#3B82F6` as the primary blue for Liliana Saplontai Documentation.
+
+<Steps>
+  <Step title="Access Config" icon="settings">
+    Navigate to your project root and open `liliana-config.json`.
+  </Step>
+  <Step title="Update Colors" icon="edit-3">
+    Set the `primaryColor` and `accentColor` properties.
+  </Step>
+  <Step title="Save and Reload" icon="refresh-cw">
+    Save the file and reload your documentation site.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JSON,YAML">
+```json
+{
+  "theme": {
+    "primaryColor": "#3B82F6",
+    "accentColor": "#1D4ED8",
+    "background": "#FFFFFF"
+  }
+}
+```
+```yaml
+theme:
+  primaryColor: "#3B82F6"
+  accentColor: "#1D4ED8"
+  background: "#FFFFFF"
+```
+</CodeGroup>
+
+<Callout kind="tip">
+  Test colors in a staging environment before production to ensure readability.
+</Callout>
+
+## Theme and Layout Options
+
+Select from predefined themes or customize layouts. Switch between light and dark modes for better user experience.
+
+<Tabs>
+  <Tab title="Light Theme" icon="sun">
+    Ideal for daytime reading with high contrast.
+
+    ```json
+    {
+      "theme": "light",
+      "layout": {
+        "sidebar": "left",
+        "width": "wide"
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Dark Theme" icon="moon">
+    Reduces eye strain in low-light conditions.
+
+    ```json
+    {
+      "theme": "dark",
+      "layout": {
+        "sidebar": "right",
+        "width": "compact"
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Custom" icon="settings">
+    Combine options for unique setups.
+
+    ```json
+    {
+      "theme": "custom",
+      "layout": {
+        "sidebar": "collapsible",
+        "search": true
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## User Permissions and Access
+
+Manage who views, edits, or administers your documentation. Define roles to secure sensitive content.
+
+| Role       | View | Edit | Admin | Description                  |
+|------------|------|------|-------|------------------------------|
+| Guest      | ✅   | ❌   | ❌    | Read-only public access     |
+| Editor     | ✅   | ✅   | ❌    | Edit pages and assets       |
+| Admin      | ✅   | ✅   | ✅    | Full control, user management |
+
+<Expandable title="Advanced Permission Config" default-open="false">
+
+Configure granular permissions in `permissions.json`.
+
+<CodeGroup tabs="JSON,CLI">
+```json
+{
+  "roles": {
+    "editor": ["read", "write"],
+    "admin": ["read", "write", "delete", "users"]
+  },
+  "users": {
+    "team@example.com": "admin"
+  }
+}
+```
+```bash
+liliana permissions set --user team@example.com --role admin
+```
+</CodeGroup>
+
+</Expandable>
+
+<Callout kind="alert">
+  Regularly review permissions to prevent unauthorized access to your Liliana Saplontai Documentation space.
+</Callout>

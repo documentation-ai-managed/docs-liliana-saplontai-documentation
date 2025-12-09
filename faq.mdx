@@ -1,0 +1,112 @@
+---
+title: Frequently Asked Questions
+description: Common questions and answers about using Liliana Saplontai for documentation management.
+---
+
+## Troubleshooting Common Issues
+
+You encounter issues like pages not rendering or components failing to parse. Follow these structured approaches to resolve them quickly.
+
+<Callout kind="tip">
+  Always check the browser console for MDX parsing errors before submitting support tickets.
+</Callout>
+
+### Pages Not Loading or Parsing Errors
+
+Common causes include unescaped special characters like `{` or `<` in prose, or incorrect JSX syntax.
+
+<Steps>
+  <Step title="Check Special Characters" icon="search">
+    Scan your MDX for raw `{variable}`, `<Component>`, or `>` without backticks. Wrap them like `{variable}`.
+  </Step>
+  <Step title="Verify Frontmatter" icon="file">
+    Ensure no blank lines inside the YAML frontmatter block.
+  </Step>
+  <Step title="Test Components" icon="code">
+    Confirm PascalCase names and double-quoted attributes, such as `title="Text"`.
+  </Step>
+  <Step title="Clear Cache" icon="refresh-cw">
+    Hard refresh your browser (`Ctrl`+`Shift`+`R`) and restart the dev server.
+  </Step>
+</Steps>
+
+## Best Practices for Organization
+
+Organize your documentation effectively to improve navigation and maintainability.
+
+<Tabs>
+  <Tab title="Folder Structure" icon="folder">
+    Use a clear hierarchy:
+
+    ```
+    docs/
+    ├── introduction.mdx
+    ├── guides/
+    │   └── installation.mdx
+    └── api/
+        └── reference.mdx
+    ```
+
+    Avoid deep nesting beyond three levels.
+  </Tab>
+  <Tab title="Component Usage" icon="components">
+    Limit to 5-8 components per page. Mix visual elements like `<Columns>` with instructional ones like `<Steps>`.
+
+    <CodeGroup tabs="JavaScript,Python">
+    ```javascript
+    // Example: Safe variable usage
+    const apiKey = process.env.API_KEY;
+    console.log(`Use ${apiKey} securely`);
+    ```
+    ```python
+    # Example: Environment variable
+    import os
+    api_key = os.getenv('API_KEY')
+    print(f'Use {api_key} securely')
+    ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Version Control" icon="git-branch">
+    Commit MDX files with descriptive messages. Use branches for major updates.
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+  Start every page with valid YAML frontmatter and H2 headings to prevent hierarchy issues.
+</Callout>
+
+## Support and Community Resources
+
+Access help from multiple channels tailored to your needs.
+
+<Columns cols={3}>
+  <Card title="Documentation" icon="book-open" href="/docs/introduction">
+    Explore full guides and examples.
+  </Card>
+  <Card title="GitHub Discussions" icon="github" href="https://github.com/liliana-saplontai/discussions" target="_blank">
+    Ask questions and share feedback.
+  </Card>
+  <Card title="Discord Community" icon="message-circle" href="https://discord.gg/liliana" target="_blank">
+    Get real-time support from users and maintainers.
+  </Card>
+</Columns>
+
+<ExpandableGroup>
+  <Expandable title="How do I contribute new components?" default-open="false">
+    Fork the repository, add your MDX component following the syntax rules, and submit a pull request. Test for parsing errors locally first.
+  </Expandable>
+  <Expandable title="What if my Mermaid diagram fails?">
+    Use simple syntax only:
+
+    ```mermaid
+    graph TD
+        A[User] --> B[Docs]
+        B --> C[Render]
+    ```
+
+    Avoid complex nodes or quotes.
+  </Expandable>
+  <Expandable title="Can I customize themes?">
+    Update your theme config with brand color `#3B82F6` for primary elements. Refer to the theming guide for full options.
+  </Expandable>
+</ExpandableGroup>

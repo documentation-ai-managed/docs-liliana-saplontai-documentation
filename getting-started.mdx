@@ -1,0 +1,112 @@
+---
+title: Getting Started with Liliana Saplontai
+description: Quick guide to set up your documentation space and begin organizing your first project.
+---
+
+## Overview
+
+Liliana Saplontai provides a complete documentation platform where you manage projects, collaborate with teams, and publish polished docs. Follow these steps to create your account, set up your first space, and import existing content. You complete setup in under 5 minutes.
+
+<Columns cols={3}>
+  <Card title="Create Account" icon="user-plus" href="#create-account">
+    Sign up and verify your email.
+  </Card>
+  <Card title="Set Up Space" icon="folder-plus" href="#setup-space">
+    Configure your documentation workspace.
+  </Card>
+  <Card title="Import Docs" icon="upload" href="#import-docs">
+    Bring in Markdown or GitHub repos.
+  </Card>
+</Columns>
+
+## Create Your Account
+
+Begin by signing up for Liliana Saplontai.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="globe">
+    Navigate to the [Liliana Saplontai dashboard](https://liliana-saplontai.com/dashboard).
+  </Step>
+  <Step title="Sign Up" icon="user-plus">
+    Enter your email, create a password, and submit the form.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for the verification link and click it to activate your account.
+  </Step>
+  <Step title="Log In" icon="log-in">
+    Return to the dashboard and sign in with your credentials.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable two-factor authentication during login for added security.
+</Callout>
+
+## Set Up Your Initial Space
+
+After logging in, create your first documentation space.
+
+<Tabs>
+  <Tab title="Web UI" icon="mouse-pointer">
+    Click **New Space** in the sidebar. Enter a name like `MyProjectDocs` and select a template such as "API Reference" or "Open Source".
+  </Tab>
+  <Tab title="CLI" icon="terminal">
+    Install the CLI tool first:
+
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install -g @liliana/cli
+    ````
+    ````bash
+    yarn global add @liliana/cli
+    ````
+    </CodeGroup>
+
+    Then create a space:
+
+    ````bash
+    liliana space create MyProjectDocs --template api
+    ````
+  </Tab>
+</Tabs>
+
+## Import Existing Documentation
+
+Populate your space with content from various sources.
+
+### From Local Markdown Files
+
+Upload directories directly via the web uploader or CLI.
+
+````bash
+liliana import ./docs --space MyProjectDocs --format mdx
+````
+
+### From GitHub Repository
+
+Connect your GitHub repo for automatic syncing.
+
+<Expandable title="Advanced GitHub Import Settings" default-open="false">
+
+Set up webhooks for live updates:
+
+1. In space settings, add your repo URL: `https://github.com/yourusername/project-docs`.
+2. Generate a webhook secret: `liliana webhook generate`.
+3. Configure in GitHub repo settings under **Webhooks**.
+
+</Expandable>
+
+<Callout kind="info">
+  Imports preserve frontmatter and MDX components. Test with a sample file first.
+</Callout>
+
+## Next Steps
+
+Your space is ready. Explore editing pages, adding custom domains, or inviting collaborators. Use the search bar to find components like `<ParamField>` for API docs.
+
+```mermaid
+graph LR
+    A[Sign Up] --> B[Create Space]
+    B --> C[Import Content]
+    C --> D[Publish Docs]
+```

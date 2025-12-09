@@ -1,0 +1,132 @@
+---
+title: Welcome to Liliana Saplontai Documentation
+description: An overview of Liliana Saplontai's documentation platform, designed as a default space for organizing and managing project documentation with easy customization options.
+---
+
+## Overview
+
+Welcome to Liliana Saplontai Documentation, your default space for organizing and managing all project documentation. You create structured guides, API references, and changelogs effortlessly. Customize themes and layouts to match your brand using simple configuration files.
+
+This platform supports MDX for rich, interactive pages with components like tabs, steps, and cards. Start building your docs today.
+
+## Key Benefits
+
+Liliana Saplontai Documentation offers powerful features for teams.
+
+<Columns cols={3}>
+  <Card title="Centralized Organization" icon="folder" href="/docs/organization">
+    Manage all project docs in one place. Use folders, tags, and search to keep content accessible.
+  </Card>
+  <Card title="Interactive Components" icon="components" href="/docs/components">
+    Embed steps, tabs, and code examples directly in MDX for engaging tutorials.
+  </Card>
+  <Card title="Easy Customization" icon="palette" href="/docs/customization">
+    Apply your brand colors like `#3B82F6` and logos without complex setups.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Follow these steps to set up your first documentation site.
+
+<Steps>
+  <Step title="Create Project" icon="plus">
+    Initialize your repo:
+
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm init liliana-docs my-project
+      ```
+      ```bash
+      yarn create liliana-docs my-project
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Configure Theme" icon="settings">
+    Edit `theme.config.js` to set your brand:
+
+    ```javascript
+    export default {
+      colors: {
+        primary: '#3B82F6',
+      },
+    };
+    ```
+  </Step>
+  <Step title="Build and Deploy" icon="rocket">
+    Run locally then deploy:
+
+    ```bash
+    npm run dev
+    npm run build
+    ```
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Preview changes live with `npm run dev`. Access at `http://localhost:3000`.
+</Callout>
+
+## Customize Your Brand
+
+Tailor the platform to your identity. Start with the primary color `#3B82F6`.
+
+<Tabs>
+  <Tab title="Theme Config" icon="palette">
+    Update `theme.config.js`:
+
+    ```javascript
+    export default {
+      colors: {
+        primary: '#3B82F6',
+        secondary: '#1E40AF',
+      },
+      logo: '/logo.svg',
+    };
+    ```
+  </Tab>
+  <Tab title="CSS Variables" icon="code">
+    Override styles in `globals.css`:
+
+    ```css
+    :root {
+      --color-primary: #3B82F6;
+      --color-bg: #FFFFFF;
+    }
+    ```
+  </Tab>
+  <Tab title="Navigation" icon="menu">
+    Customize sidebar in `nav.config.js`:
+
+    ```javascript
+    export default [
+      { title: 'Home', href: '/' },
+      { title: 'API', href: '/api' },
+    ];
+    ```
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Customization" default-open="false">
+  Integrate custom fonts by adding to `theme.config.js`:
+
+  ```javascript
+  fonts: {
+    heading: 'Inter, sans-serif',
+    body: 'Inter, sans-serif',
+  },
+  ```
+
+  Rebuild after changes.
+</Expandable>
+
+## Feature Comparison
+
+| Feature              | Liliana Saplontai | Standard Markdown |
+|----------------------|-------------------|-------------------|
+| Interactive Steps    | ✅ Supported     | ❌ Basic lists   |
+| Multi-language Code  | ✅ CodeGroup     | ❌ Manual tabs   |
+| Brand Theming        | ✅ `#3B82F6`     | ❌ Limited       |
+| Search & Navigation  | ✅ Full-text     | ❌ None          |
+
+Next, explore [organization](/docs/organization) and [components](/docs/components) for deeper dives.
